@@ -83,8 +83,8 @@ getAlbums();
                 <p id="subtext">От редких прессований до новейших релизов. Отобранные виниловые пластинки для каждого любителя музыки.</p>
 
                 <div id="hero_buttons">
-                    <RouterLink to="/catalog" id="shop_button">Смотреть новинки</RouterLink>
-                    <button id="browse_button">Просмотреть коллекцию</button>
+                    <RouterLink to="/ru/catalog" id="shop_button">Смотреть новинки</RouterLink>
+                    <RouterLink to="/ru/albumoffers" id="browse_button">Просмотреть коллекцию</RouterLink>
                 </div>
 
                 
@@ -200,17 +200,16 @@ input::-webkit-inner-spin-button {
 }
 
 #browse_button {
-  width: 210px;
+  width: 230px;
   height: 40px;
   background-color: #FFFFFF;
   color: #0A0A0A;
   border: solid rgba(0, 0, 0, .1) 1px;
   border-radius: 8px;
   text-align: center;
-  vertical-align: middle;
   font-family: Segoe UI Symbol, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-size:18px;
-  line-height: 20px;
+  line-height: 40px;
   letter-spacing: 0px;
   cursor: pointer;
 }

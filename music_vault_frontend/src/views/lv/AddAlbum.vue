@@ -181,7 +181,7 @@ const submitForm = async () => {
     });
     console.log(response.data);
     if (response.status === 200) {
-        router.push('/');
+        router.push('/lv');
     }
     } catch (error) {
     console.error(error);

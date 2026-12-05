@@ -320,7 +320,7 @@ getAlbumItems();
                   
                 
                 <div id="item_info_col">
-                    <p>Nosaukums: <a :href="`/offer/${albumItem.id}`">{{ albumItem.title }}</a></p>
+                    <p>Nosaukums: <a :href="`/lv/offer/${albumItem.id}`">{{ albumItem.title }}</a></p>
                     <p>Stāvoklis: {{ albumItem.condition }}</p>
                     <p>Daudzums: {{ albumItem.quantity }}</p>
                 </div>

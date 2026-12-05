@@ -95,7 +95,7 @@ function validateForm(form: LoginForm){
             <p><RouterLink to="/">MusicVault</RouterLink></p>
         </div>
          <div id="rightbuttons">
-        <RouterLink to="/en/register">Sign Up</RouterLink>
+        <RouterLink to="/register">Sign Up</RouterLink>
     </div>
     </nav>
 

@@ -73,7 +73,7 @@ const createSeller = async (payload: SellerForm) => {
     const response = await axiosInstance.post('/createseller', payload);
     console.log(response.data);
     if (response.status === 200) {
-        router.push('/');
+        router.push('/ru');
     }
   } catch (error) {
     console.error(error);
@@ -183,7 +183,7 @@ getCurrencies();
 
         <h1>Форма продавца</h1>
 
-        <form id="seller_form" @submit.prevent="createSeller(sellerForm)" action="/login" method="post">
+        <form id="seller_form" @submit.prevent="createSeller(sellerForm)" action="/ru/login" method="post">
 
                 <div class="form_parts">
                     <label>Валюта</label>

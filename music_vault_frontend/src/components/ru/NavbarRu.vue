@@ -45,7 +45,7 @@ const logout = async () => {
     } catch (error) {
         console.error(error);
     } finally {
-        window.location.href='/';
+        window.location.href='/ru';
     }
 }
 
@@ -106,10 +106,10 @@ loadFromShoppingList();
 
         <div id="navbuttons">
             <ul>
-                <RouterLink to="/catalog">Новинки</RouterLink>
-                <RouterLink to="/add-album" v-if="isLoggedIn">Добавить альбом</RouterLink>
-                <RouterLink to="/sell-item" v-if="isLoggedIn && user.user_role_id === 2">Продать товар</RouterLink>
-                <RouterLink to="/sellerform" v-if="isLoggedIn && user.user_role_id !== 2">Стать продавцом</RouterLink>
+                <RouterLink to="/ru/catalog">Новинки</RouterLink>
+                <RouterLink to="/ru/add-album" v-if="isLoggedIn">Добавить альбом</RouterLink>
+                <RouterLink to="/ru/sell-item" v-if="isLoggedIn && user.user_role_id === 2">Продать товар</RouterLink>
+                <RouterLink to="/ru/sellerform" v-if="isLoggedIn && user.user_role_id !== 2">Стать продавцом</RouterLink>
             </ul>
         </div>
 
@@ -127,7 +127,7 @@ loadFromShoppingList();
             </div>
            <!-- <input type="text" id="searchbar" name="recordsearch" placeholder="Поиск записей..."> -->
             <img id="shoppingcart" src="../../images/nav_images/shopping_cart_icon.svg" @click="shoppingMenu()">
-            <RouterLink to="/userprofile" v-if="isLoggedIn">{{user?.username}}</RouterLink>
+            <RouterLink to="/ru/userprofile" v-if="isLoggedIn">{{user?.username}}</RouterLink>
             <form action="/logout" @submit.prevent="logout" v-if="isLoggedIn">
                 <button id="logoutbtn">Выйти</button>
             </form>
@@ -148,16 +148,16 @@ loadFromShoppingList();
 
               <div id="navbuttons_mobile">
                   <ul>
-                      <RouterLink to="/catalog">Новинки</RouterLink>
-                      <RouterLink to="/add-album" v-if="isLoggedIn">Добавить альбом</RouterLink>
-                      <RouterLink to="/sell-item" v-if="isLoggedIn && user.user_role_id === 2">Продать товар</RouterLink>
-                      <RouterLink to="/sellerform" v-if="isLoggedIn && user.user_role_id !== 2">Стать продавцом</RouterLink>
+                      <RouterLink to="/ru/catalog">Новинки</RouterLink>
+                      <RouterLink to="/ru/add-album" v-if="isLoggedIn">Добавить альбом</RouterLink>
+                      <RouterLink to="/ru/sell-item" v-if="isLoggedIn && user.user_role_id === 2">Продать товар</RouterLink>
+                      <RouterLink to="/ru/sellerform" v-if="isLoggedIn && user.user_role_id !== 2">Стать продавцом</RouterLink>
                   </ul>
               </div>
 
               <div id="rightbuttons_mobile">
                 <ul>
-                  <RouterLink to="/userprofile" v-if="isLoggedIn">{{user?.username}}</RouterLink>
+                  <RouterLink to="/ru/userprofile" v-if="isLoggedIn">{{user?.username}}</RouterLink>
                  <form action="/logout" @submit.prevent="logout" v-if="isLoggedIn">
                 <button id="logoutbtn">Выйти</button>
             </form>
@@ -169,10 +169,10 @@ loadFromShoppingList();
               <div id="language_options_mobile">
                 <ul>
                   <p>RU</p>
-                  <RouterLink to="/en">
+                  <RouterLink to="/">
                     EN
                   </RouterLink>
-                  <RouterLink to="/">
+                  <RouterLink to="/lv">
                     LV
                   </RouterLink>
                 </ul>

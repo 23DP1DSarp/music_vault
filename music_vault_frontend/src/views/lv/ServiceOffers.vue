@@ -23,7 +23,7 @@ interface Item { id: string; title: string; quantity: number; price: number }
 const serviceItems = ref<ServiceItem[]>([]);
 
 const getUser = async () => { try { const response = await axiosInstance.get('/user'); user.value = response.data; isLoggedIn.value = true } catch (error) { console.error(error); isLoggedIn.value = false } finally { loading.value = false } }
-const logout = async () => { try { await axiosInstance.post('/logout') } catch (e) { console.error(e) } finally { window.location.href = '/' } }
+const logout = async () => { try { await axiosInstance.post('/logout') } catch (e) { console.error(e) } finally { window.location.href = '/lv' } }
 const getImageUrl = (path:string) => path.startsWith('http') ? path : `${'http://music-vault-main-sjukhk.laravel.cloud'}/storage/${path}`
 
 const getServiceItems = async () => { loading.value = true; try { const { data } = await axiosInstance.get('/get_service_items', { params: { genres: selectedGenres.value, countries: selectedCountries.value, decades: selectedDecades.value } }); serviceItems.value = data } catch (err) { console.error(err) } finally { getGenres(); getCountries(); getDecades(); loading.value = false } }
@@ -50,7 +50,7 @@ getUser(); getServiceItems(); loadFromShoppingList();
         <h1>Filtri</h1>
         <div id="genre_filters"><h2>Žanrs</h2><div class="genre_filter" v-for="genre in genres" :key="genre"><input type="checkbox" :value="genre" v-model="selectedGenres" @change="filterServices"><label>{{ genre }}</label></div></div>
       </form>
-      <div id="offers_list"><h2>Piedāvājumi</h2><div class="album_card" v-for="item in serviceItems" :key="item.id"><div id="item_info_col"><p>Nosaukums: <a :href="`/offer/${item.id}`">{{ item.title }}</a></p><p>Stāvoklis: {{ item.condition }}</p><p>Daudzums: {{ item.quantity }}</p></div><div id="item_seller_col"><p>{{ item.seller_name }}</p></div><div id="item_price_col"><p>{{ item.price }}</p></div></div></div>
+      <div id="offers_list"><h2>Piedāvājumi</h2><div class="album_card" v-for="item in serviceItems" :key="item.id"><div id="item_info_col"><p>Nosaukums: <a :href="`/lv/offer/${item.id}`">{{ item.title }}</a></p><p>Stāvoklis: {{ item.condition }}</p><p>Daudzums: {{ item.quantity }}</p></div><div id="item_seller_col"><p>{{ item.seller_name }}</p></div><div id="item_price_col"><p>{{ item.price }}</p></div></div></div>
     </main>
   </div>
 </template>

@@ -299,7 +299,7 @@ getAlbums();
 
                         <label>Price</label>
                         <input class="album_input" v-model.number="item.price" name="price" type="number" step="0.01" min="0.01">
-                        <p v-if="item.price_error" style="color: red;">{{ item.price_error}}</p>
+                        <p v-if="item.price_error" style="color: red;">{{ item.price_error }}</p>
 
                         <label v-show="item.category !== 'Service'">Condition</label>
                         <select v-show="item.category !== 'Service'" class="album_input" name="condition" v-model="item.condition">

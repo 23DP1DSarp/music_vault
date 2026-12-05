@@ -206,7 +206,7 @@ getItem();
 
                 <div id="button_sec">
                     <button id="add_to_cart_btn" @click="addToShoppingList()">Добавить в корзину</button>
-                    <a :href="`/albuminfo/${album.id}`"><button id="release_page_btn">Страница релиза</button></a>
+                    <a :href="`/ru/albuminfo/${album.id}`"><button id="release_page_btn">Страница релиза</button></a>
                 </div>
             </div>
 

@@ -53,7 +53,7 @@ getAlbums();
                 <p id="subtext">From rare pressings to the latest releases. Curated vinyl records for every music lover.</p>
 
                 <div id="hero_buttons">
-                    <RouterLink to="catalog" id="shop_button">Shop New Releases</RouterLink>
+                    <RouterLink to="/catalog" id="shop_button">Shop New Releases</RouterLink>
                     <RouterLink to="/albumoffers" id="browse_button">Browse Collection</RouterLink>
                 </div>
 

@@ -265,7 +265,7 @@ getAlbumItems();
                   
                 
                 <div id="item_info_col">
-                    <p>Название: <a :href="`/offer/${albumItem.id}`">{{ albumItem.title }}</a></p>
+                    <p>Название: <a :href="`/ru/offer/${albumItem.id}`">{{ albumItem.title }}</a></p>
                     <p>Состояние: {{ albumItem.condition }}</p>
                     <p>Количество: {{ albumItem.quantity }}</p>
                 </div>

@@ -62,7 +62,7 @@ const register = async (payload: RegisterForm) => {
             axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${response.data.api_token}`;
             axiosInstance.defaults.headers.common['X-CSRF-TOKEN'] = response.data.csrf_token;
             
-            window.location.href = "/";
+            window.location.href = "/lv";
         }
     } catch (error) {
         console.error(error);
@@ -147,9 +147,9 @@ getCountries();
     <nav>
       <div id="logo">
         <img src="@/images/nav_images/vinyl_icon.svg">
-        <p><RouterLink to="/">MusicVault</RouterLink></p>
+        <p><RouterLink to="/lv">MusicVault</RouterLink></p>
       </div>
-      <RouterLink to="/login">Pieslēgties</RouterLink>
+      <RouterLink to="/lv/login">Pieslēgties</RouterLink>
     </nav>
 
     <main>

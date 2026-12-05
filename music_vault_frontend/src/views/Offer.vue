@@ -199,7 +199,7 @@ getItem();
 
                 <div id="button_sec">
                     <button id="add_to_cart_btn" @click="ShoppingMenu.addToShoppingList()">Add to cart</button>
-                    <a :href="`/en/albuminfo/${album.id}`"><button id="release_page_btn">View Release Page</button></a>
+                    <a :href="`/albuminfo/${album.id}`"><button id="release_page_btn">View Release Page</button></a>
                 </div>
             </div>
     </main>

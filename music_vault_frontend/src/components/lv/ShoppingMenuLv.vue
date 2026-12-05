@@ -94,7 +94,7 @@ loadFromShoppingList();
             </div>
             
           </div>
-          <a :href="`/checkout`"><button id="checkout_btn">Noformēt pasūtījumu</button></a>
+          <a :href="`/lv/checkout`"><button id="checkout_btn">Noformēt pasūtījumu</button></a>
         </div>
 </template>
 

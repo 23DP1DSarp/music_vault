@@ -149,7 +149,7 @@ getWishlistItems();
                 <p><strong>Dalībnieks kopš: </strong>{{new Date(user.created_at).toLocaleDateString()}}</p>
                 <p><strong>Dzimšanas diena: </strong>{{ new Date(user.date_of_birth).toLocaleDateString() }}</p>
                 <p><strong>Valsts: </strong>{{ user.country }}</p>
-                <a :href="`/profilesettings`"><button id="profile_settings_btn">Profila iestatījumi</button></a>
+                <a :href="`/lv/profilesettings`"><button id="profile_settings_btn">Profila iestatījumi</button></a>
             </aside>
 
             <div id="lists">

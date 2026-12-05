@@ -116,7 +116,7 @@ const deleteAccount = async () => {
     const response = await axiosInstance.delete('/delete-account');
     console.log(response.data);
     alert('Аккаунт успешно удален!');
-    window.location.href='/';
+    window.location.href='/ru';
   } catch (error) {
     console.error(error);
   }

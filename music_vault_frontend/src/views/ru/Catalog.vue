@@ -168,7 +168,7 @@ filterAlbums();
                       
                   <img v-if="album.cover" :src="getImageUrl(album.cover)" :alt="album.title">
                       
-                  <a :href="`/albuminfo/${album.id}`"><h3>{{ album.title }}</h3></a>
+                  <a :href="`/ru/albuminfo/${album.id}`"><h3>{{ album.title }}</h3></a>
                   <p>{{ album.author }}</p>
                   <div id="genre_and_year">
                     <p>{{ album.genre }}</p>

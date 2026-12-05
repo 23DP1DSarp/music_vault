@@ -151,7 +151,7 @@ const submitForm = async () => {
     });
     console.log(response.data);
     if (response.status === 200) {
-        router.push('/');
+        router.push('/ru');
     }
   } catch (error) {
     console.error(error);
@@ -163,7 +163,7 @@ const createOrder = async (payload: CheckoutForm) => {
     const response = await axiosInstance.post('/create_order', payload);
     console.log(response.data);
     if (response.status === 200) {
-        router.push('/');
+        router.push('/ru');
     }
   } catch (error) {
     console.error(error);

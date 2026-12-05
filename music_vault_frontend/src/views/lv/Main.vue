@@ -87,8 +87,8 @@ getAlbums();
                 <p id="subtext">No retiem nospiedumiem līdz jaunākajiem izdevumiem. Atlasīti vinila ieraksti katram mūzikas cienītājam.</p>
 
                 <div id="hero_buttons">
-                    <RouterLink to="/catalog" id="shop_button">Jaunumi</RouterLink>
-                    <RouterLink to="/albumoffers" id="browse_button">Apskatīt piedavājumus</RouterLink>
+                    <RouterLink to="/lv/catalog" id="shop_button">Jaunumi</RouterLink>
+                    <RouterLink to="/lv/albumoffers" id="browse_button">Apskatīt piedavājumus</RouterLink>
                 </div>
             </div>
 

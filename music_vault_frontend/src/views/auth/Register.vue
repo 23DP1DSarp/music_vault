@@ -2,7 +2,6 @@
 import axiosInstance from '@/axios';
 import { ref } from 'vue';
 
-
 interface RegisterForm {
     username: string;
     email: string;

@@ -45,7 +45,7 @@ const logout = async () => {
     } catch (error) {
         console.error(error);
     } finally {
-        window.location.href='/';
+        window.location.href='/lv';
     }
 }
 
@@ -106,10 +106,10 @@ loadFromShoppingList();
 
         <div id="navbuttons">
             <ul>
-                <RouterLink to="/catalog">Jaunumi</RouterLink>
-                <RouterLink to="/add-album" v-if="isLoggedIn">Pievienot albumu</RouterLink>
-                <RouterLink to="/sell-item" v-if="isLoggedIn && user.user_role_id === 2">Pārdot preci</RouterLink>
-                <RouterLink to="/sellerform" v-if="isLoggedIn && user.user_role_id !== 2">Kļūt par pārdevēju</RouterLink>
+                <RouterLink to="/lv/catalog">Jaunumi</RouterLink>
+                <RouterLink to="/lv/add-album" v-if="isLoggedIn">Pievienot albumu</RouterLink>
+                <RouterLink to="/lv/sell-item" v-if="isLoggedIn && user.user_role_id === 2">Pārdot preci</RouterLink>
+                <RouterLink to="/lv/sellerform" v-if="isLoggedIn && user.user_role_id !== 2">Kļūt par pārdevēju</RouterLink>
             </ul>
         </div>
 
@@ -126,12 +126,12 @@ loadFromShoppingList();
               </div>
             </div>
             <img id="shoppingcart" src="../../images/nav_images/shopping_cart_icon.svg" @click="shoppingMenu()">
-            <RouterLink to="/userprofile" v-if="isLoggedIn">{{user?.username}}</RouterLink>
+            <RouterLink to="/lv/userprofile" v-if="isLoggedIn">{{user?.username}}</RouterLink>
             <form action="/logout" @submit.prevent="logout" v-if="isLoggedIn">
                 <button id="logoutbtn">Iziet</button>
             </form>
-            <RouterLink to="/login" v-if="!isLoggedIn">Ieiet</RouterLink>
-            <RouterLink to="/register" v-if="!isLoggedIn">Reģistrēties</RouterLink>
+            <RouterLink to="/lv/login" v-if="!isLoggedIn">Ieiet</RouterLink>
+            <RouterLink to="/lv/register" v-if="!isLoggedIn">Reģistrēties</RouterLink>
         </div>
 
         <div id="mobile_btns">
@@ -146,21 +146,21 @@ loadFromShoppingList();
 
               <div id="navbuttons_mobile">
                   <ul>
-                      <RouterLink to="/catalog">Jaunumi</RouterLink>
-                      <RouterLink to="/add-album" v-if="isLoggedIn">Pievienot albumu</RouterLink>
-                      <RouterLink to="/sell-item" v-if="isLoggedIn && user.user_role_id === 2">Pārdot preci</RouterLink>
-                      <RouterLink to="/sellerform" v-if="isLoggedIn && user.user_role_id !== 2">Kļūt par pārdevēju</RouterLink>
+                      <RouterLink to="/lv/catalog">Jaunumi</RouterLink>
+                      <RouterLink to="/lv/add-album" v-if="isLoggedIn">Pievienot albumu</RouterLink>
+                      <RouterLink to="/lv/sell-item" v-if="isLoggedIn && user.user_role_id === 2">Pārdot preci</RouterLink>
+                      <RouterLink to="/lv/sellerform" v-if="isLoggedIn && user.user_role_id !== 2">Kļūt par pārdevēju</RouterLink>
                   </ul>
               </div>
 
               <div id="rightbuttons_mobile">
                 <ul>
-                  <RouterLink to="/userprofile" v-if="isLoggedIn">{{user?.username}}</RouterLink>
+                  <RouterLink to="/lv/userprofile" v-if="isLoggedIn">{{user?.username}}</RouterLink>
                   <form action="/logout" @submit.prevent="logout" v-if="isLoggedIn">
                       <button id="logoutbtn">Iziet</button>
                   </form>
-                  <RouterLink to="/login" v-if="!isLoggedIn">Ieiet</RouterLink>
-                  <RouterLink to="/register" v-if="!isLoggedIn">Reģistrēties</RouterLink>
+                  <RouterLink to="/lv/login" v-if="!isLoggedIn">Ieiet</RouterLink>
+                  <RouterLink to="/lv/register" v-if="!isLoggedIn">Reģistrēties</RouterLink>
                 </ul>
               </div>
               

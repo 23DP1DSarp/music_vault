@@ -306,7 +306,7 @@ isAddedToShoppingList();
                     <button id="already_added_btn" @click="deleteFromShoppingList()" v-else>Albums ir pievienots grozam</button>
                     <button id="add_to_wishlist_btn" @click="addToWishlist" v-if="!addedToWishlist">Pievienot vēlmju sarakstam</button>
                     <button id="already_added_btn" @click="deleteFromWishlist" v-else>Albums ir pievienots vēlmju sarakstam</button>
-                    <a :href="`/albuminfo/${album.id}`"><button id="release_page_btn">Skatīt albuma lapu</button></a>
+                    <a :href="`/lv/albuminfo/${album.id}`"><button id="release_page_btn">Skatīt albuma lapu</button></a>
                 </div>
             </div>
 
@@ -326,7 +326,7 @@ isAddedToShoppingList();
                     <button id="already_added_btn" @click="deleteFromShoppingList()" v-else>Albums ir pievienots grozam</button>
                     <button id="add_to_wishlist_btn" @click="addToWishlist" v-if="!addedToWishlist">Pievienot vēlmju sarakstam</button>
                     <button id="already_added_btn" @click="deleteFromWishlist" v-else>Albums ir pievienots vēlmju sarakstam</button>
-                    <a :href="`/albuminfo/${album.id}`"><button id="release_page_btn">Skatīt albuma lapu</button></a>
+                    <a :href="`/lv/albuminfo/${album.id}`"><button id="release_page_btn">Skatīt albuma lapu</button></a>
                 </div>
               </div>
             </div>

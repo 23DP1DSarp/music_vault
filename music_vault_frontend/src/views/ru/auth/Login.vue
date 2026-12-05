@@ -35,7 +35,7 @@ const login = async (payload: LoginForm) => {
             axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${response.data.api_token}`;
             axiosInstance.defaults.headers.common['X-CSRF-TOKEN'] = response.data.csrf_token;
             
-            window.location.href = "/";
+            window.location.href = "/ru";
         }
     } catch (error) {
         console.error(error);

@@ -35,7 +35,7 @@ const login = async (payload: LoginForm) => {
             axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${response.data.api_token}`;
             axiosInstance.defaults.headers.common['X-CSRF-TOKEN'] = response.data.csrf_token;
             
-            window.location.href = "/";
+            window.location.href = "/lv";
         }
     } catch (error) {
         console.error(error);
@@ -92,10 +92,10 @@ function validateForm(form: LoginForm){
     <nav>
         <div id="logo">
             <img src="@/images/nav_images/vinyl_icon.svg">
-            <p><RouterLink to="/">MusicVault</RouterLink></p>
+            <p><RouterLink to="/lv">MusicVault</RouterLink></p>
         </div>
          <div id="rightbuttons">
-        <RouterLink to="/register">Reģistrēties</RouterLink>
+        <RouterLink to="/lv/register">Reģistrēties</RouterLink>
         </div>
     </nav>
 
@@ -106,7 +106,7 @@ function validateForm(form: LoginForm){
             <img src="../../images/shopping_cart images/close-x-svgrepo-com.svg">
           </div>
           
-          <RouterLink to="/register">Reģistrēties</RouterLink>
+          <RouterLink to="/lv/register">Reģistrēties</RouterLink>
           
           
     </div>-->

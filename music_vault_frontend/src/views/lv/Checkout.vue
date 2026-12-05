@@ -139,7 +139,7 @@ const submitForm = async () => {
     //console.log(response.data);
     if (response.status === 200) {
       localStorage.removeItem("shoppingList");
-      router.push('/');
+      router.push('/lv');
     } else if (response.status === 202) {
 
       shoppingList.value.forEach((item, index) => {
