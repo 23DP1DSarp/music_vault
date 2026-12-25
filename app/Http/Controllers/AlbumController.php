@@ -82,8 +82,7 @@ class AlbumController extends Controller
             } 
         }
 
-        $incomingFields['new_cover'] = $request->file('new_cover')->storeOnCloudinaryAs('images', DB::table('albums')->select('cover')->where('id', $albumId)->get() . '.' . $incomingFields['new_cover']->getClientOriginalExtension(), 'cloudinary');
-
+        $incomingFields['new_cover'] = $request->file('new_cover')->storeOnCloudinaryAs('images', Album::where('id', $albumId)->value('cover') . '.' . $incomingFields['new_cover']->getClientOriginalExtension(), 'cloudinary');
         $deletedIndex = null;
         $deletedCount = 0;
 
