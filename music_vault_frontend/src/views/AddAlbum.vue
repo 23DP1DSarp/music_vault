@@ -146,10 +146,10 @@ const validateTrackFields = (): boolean => {
     }
   })
 
-  if (hasErrors) {
-    return false;
-  } else {
+  if (hasErrors == false) {
     return true;
+  } else {
+    return false;
   }
 }
 
@@ -194,9 +194,12 @@ function validateForm(form: Album){
   let validLabel = isValidLabel(form.label);
   let validNotes = isValidNotes(form.notes);
   let validTracks = validateTrackFields(); // It takes tracks separately from the 'tracks' variable.
+  
+  console.log("Validating");
 
-  // Since hasErrors variable is false then validTracks should also be false.
-  if (validTitle && validAuthor && validLabel && validNotes && !validTracks) {
+  console.log(validTitle, validAuthor, validLabel, validNotes, validTracks);
+
+  if (validTitle && validAuthor && validLabel && validNotes && validTracks) {
     submitForm();
   }
 }

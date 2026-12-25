@@ -58,6 +58,7 @@ class AlbumController extends Controller
             'release_date' => 'nullable',
             'country_id' => 'nullable',
             'format' => 'nullable',
+            'cover' => 'nullable',
             'new_cover' => 'nullable|image|mimes:png,jpg,jpeg|max:2048',
             'notes' => 'nullable',
             'tracks' => 'nullable|array|min:1',
@@ -69,16 +70,19 @@ class AlbumController extends Controller
 
         //$incomingFields['cover'] = Storage::disk('cloudinary')->put('images', $incomingFields['cover']);
 
+
         $incomingFields['title'] = strip_tags($incomingFields['title']);
         $incomingFields['author'] = strip_tags($incomingFields['author']);
         $incomingFields['genre_id'] = strip_tags($incomingFields['genre_id']);
         $albumId = $album->id;
 
         foreach ($incomingFields as $key => $value) {
-            if (($value != null || $value != "") && $key != 'tracks') {
+            if (($value != null || $value != "") && $key != 'tracks' && $key != 'new_cover') {
                 $album = Album::where('id', $albumId)->update([$key => $value]);
             } 
         }
+
+        Storage::disk('cloudinary')->putFileAs('images', $incomingFields['new_cover'], $incomingFields['cover']);
         
 
         $deletedIndex = null;
