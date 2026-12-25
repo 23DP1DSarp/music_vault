@@ -82,7 +82,7 @@ class AlbumController extends Controller
             } 
         }
 
-        Storage::disk('cloudinary/images')->putFileAs('images', $request->file('new_cover'), 'testcover.' . $incomingFields['new_cover']->getClientOriginalExtension());
+        $incomingFields['new_cover'] = $request->file('new_cover')->storeAs('images', 'testcover.' . $incomingFields['new_cover']->getClientOriginalExtension(), 'cloudinary');
         
 
         $deletedIndex = null;
