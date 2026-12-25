@@ -55,6 +55,9 @@ Route::middleware(['check.api.token'])->group(function () {
     
     // Album routes
     Route::post('/add_album_with_tracks', [AlbumController::class, 'addAlbum'])->name('add.album');
+
+    // Route to edit album info that exists in the database
+    Route::put('/edit_album_with_tracks/{album}', [AlbumController::class, 'editAlbum']);
 });
 
 
@@ -141,7 +144,6 @@ Route::get('/album_info/{album}', function(Album $album) {
     ->get();
     return [$album, $tracks];
 });
-
 
 
 // Route to get instruments and services for ordering

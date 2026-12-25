@@ -5,6 +5,7 @@ import Login from '@/views/auth/Login.vue'
 import AddAlbum from '@/views/AddAlbum.vue'
 import Catalog from '@/views/Catalog.vue'
 import AlbumInfo from '@/views/AlbumInfo.vue'
+import AlbumInfoEdit from '@/views/AlbumInfoEdit.vue'
 import UserProfile from '@/views/UserProfile.vue'
 import AlbumOffers from '@/views/AlbumOffers.vue'
 import SellerForm from '@/views/SellerForm.vue'
@@ -46,6 +47,11 @@ const router = createRouter({
       path: '/albuminfo/:id',
       name: 'albuminfo',
       component: AlbumInfo,
+    },
+    {
+      path: '/albuminfoedit/:id',
+      name: 'albuminfoedit',
+      component: AlbumInfoEdit,
     },
     {
       path: '/userprofile',

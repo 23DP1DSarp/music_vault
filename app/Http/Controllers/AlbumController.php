@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Album;
+use App\Models\Track;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -45,6 +46,73 @@ class AlbumController extends Controller
             ]);
         }
             
+        }
+    }
+
+    public function editAlbum(Album $album, Request $request) {
+        $incomingFields = $request->validate([
+            'title' => 'nullable',
+            'author' => 'nullable',
+            'genre_id' => 'nullable',
+            'label' => 'nullable',
+            'release_date' => 'nullable',
+            'country_id' => 'nullable',
+            'format' => 'nullable',
+            'new_cover' => 'nullable|image|mimes:png,jpg,jpeg|max:2048',
+            'notes' => 'nullable',
+            'tracks' => 'nullable|array|min:1',
+        ]);
+
+       /* if ($request->hasFile('cover')) {
+            $incomingFields['cover'] = $request->file('cover')->store('images', 'public');
+        } */
+
+        //$incomingFields['cover'] = Storage::disk('cloudinary')->put('images', $incomingFields['cover']);
+
+        $incomingFields['title'] = strip_tags($incomingFields['title']);
+        $incomingFields['author'] = strip_tags($incomingFields['author']);
+        $incomingFields['genre_id'] = strip_tags($incomingFields['genre_id']);
+        $albumId = $album->id;
+
+        foreach ($incomingFields as $key => $value) {
+            if (($value != null || $value != "") && $key != 'tracks') {
+                $album = Album::where('id', $albumId)->update([$key => $value]);
+            } 
+        }
+        
+
+        $deletedIndex = null;
+        $deletedCount = 0;
+
+        for ($i=0; $i < count($incomingFields['tracks']); $i++) { 
+            if ($incomingFields['tracks'][$i]['deleted'] == 'true') {
+                $deletedIndex = $i;
+                break;
+            }
+        }
+
+        if ($deletedIndex != null) {
+            for ($i=$deletedIndex; $i < count($incomingFields['tracks']) - 1; $i++) { 
+                if ($incomingFields['tracks'][$i + 1]['deleted'] == 'true') {
+                    $deletedCount += 1;
+                    continue;
+                } else {
+                    $incomingFields['tracks'][$i + 1]['position'] = ((int)$incomingFields['tracks'][$i + 1]['position']) - ($deletedCount + 1);
+                }
+            }
+        }
+
+        foreach ($incomingFields['tracks'] as $data) {
+            if ($data['deleted'] == 'true') {
+                Track::where(['album_id' => $albumId, 'id' => $data['id']])->delete();
+            } else {
+                Track::where(['album_id' => $albumId, 'id' => $data['id']])->update([
+                    'position' => $data['position'],
+                    'artist' => $data['artist'],
+                    'song_title' => $data['song_title'],
+                    'duration' => $data['duration'],
+                ]);
+            }
         }
     }
 

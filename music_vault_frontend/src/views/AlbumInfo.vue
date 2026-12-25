@@ -5,6 +5,8 @@ import Footer from '@/components/en/Footer.vue';
 import axiosInstance from '@/axios';
 import {ref} from 'vue';
 import { useRoute } from 'vue-router';
+import { AdvancedImage } from '@cloudinary/vue';
+import { Cloudinary } from '@cloudinary/url-gen';
 
 const route = useRoute();
 
@@ -40,6 +42,12 @@ interface Track {
 const tracks = ref<Track[]>([]);
 
 const isLoggedIn = ref(false);
+
+const imageFromCloud = new Cloudinary({
+  cloud: {
+    cloudName: 'gwfx5j43'
+  }
+});
 
 const getUser = async () => {
     try {
@@ -97,7 +105,7 @@ getAlbumwithTracks();
         
         <div id="album_section">
             <div id="album_info">
-                <img id="album_cover" v-if="album.cover" :src="getImageUrl(album.cover)" :alt="album.title">
+                <AdvancedImage id="album_cover" v-if="album.cover" :cldImg="imageFromCloud.image(album.cover)" :alt="album.title"/>
                 <div id="album_text_info">
                     <h1>{{album.title}} - {{album.author}}</h1>
                     <p>{{album.notes}}</p>
@@ -262,6 +270,10 @@ main {
 
 #album_data p {
   padding-bottom: 10px;
+}
+
+#album_data hr {
+  margin-bottom: 20px;
 }
 
 #button_sec {
