@@ -76,14 +76,14 @@ class AlbumController extends Controller
         $incomingFields['genre_id'] = strip_tags($incomingFields['genre_id']);
         $albumId = $album->id;
 
+        Storage::disk('cloudinary')->delete($incomingFields['cover']);
+        $incomingFields['cover'] = Storage::disk('cloudinary')->put('images', $incomingFields['new_cover']);
+
         foreach ($incomingFields as $key => $value) {
             if (($value != null || $value != "") && $key != 'tracks' && $key != 'new_cover') {
                 $album = Album::where('id', $albumId)->update([$key => $value]);
             } 
         }
-
-        Storage::disk('cloudinary')->putFileAs('images', $incomingFields['new_cover'], $incomingFields['cover']);
-        
 
         $deletedIndex = null;
         $deletedCount = 0;
