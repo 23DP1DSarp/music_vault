@@ -24,10 +24,6 @@ class AlbumController extends Controller
             'tracks' => 'required|array|min:1',
         ]);
 
-       /* if ($request->hasFile('cover')) {
-            $incomingFields['cover'] = $request->file('cover')->store('images', 'public');
-        } */
-
         $incomingFields['cover'] = Storage::disk('cloudinary')->put('images', $incomingFields['cover']);
 
         $incomingFields['title'] = strip_tags($incomingFields['title']);
@@ -63,13 +59,6 @@ class AlbumController extends Controller
             'notes' => 'nullable',
             'tracks' => 'nullable|array|min:1',
         ]);
-
-       /* if ($request->hasFile('cover')) {
-            $incomingFields['cover'] = $request->file('cover')->store('images', 'public');
-        } */
-
-        //$incomingFields['cover'] = Storage::disk('cloudinary')->put('images', $incomingFields['cover']);
-
 
         $incomingFields['title'] = strip_tags($incomingFields['title']);
         $incomingFields['author'] = strip_tags($incomingFields['author']);
@@ -130,7 +119,7 @@ class AlbumController extends Controller
         if (!empty($genres) || !empty($countries) || !empty($decades)) {
             $albums = DB::table('albums')
                 ->when(!empty($genres), function ($query) use ($genres) {
-                    $query->whereIn('genres.id', $genres);
+                    $query->whereIn('genres.genre_title', $genres);
                 })
                 ->when(!empty($countries), function ($query) use ($countries) {
                     $query->whereIn('countries.country_name', $countries);
